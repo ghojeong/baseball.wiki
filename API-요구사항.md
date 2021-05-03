@@ -52,8 +52,11 @@ response 200, 400
 
 
 # 요청 사항 정리 부탁드립니다.
-
 게임 시작 : home 선택 시 수비부터.
+
+## POST/progress/Id
+
+### response body
 ``` swift
 class MatchInfo {
  var scores: Score
@@ -68,7 +71,7 @@ class MatchInfo {
 }
 ```
 
-Score Detail  GET API
+## GET/gameInfo/Id
 ``` swift
 class GameInfo {
  var scores: Score

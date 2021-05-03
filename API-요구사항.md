@@ -16,6 +16,8 @@
 ]
 ```
 
+awayTeam 은 원정팀, homeTeam 은 홈팀을 의미함
+
 ## `POST /games`
 
 참가할 수 있는 게임을 목록에 추가

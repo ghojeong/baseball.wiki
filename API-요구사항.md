@@ -82,10 +82,10 @@ class GameInfo {
 
 class Player {
  var name: String
- var 타석: Int
- var 안타: Int
- var 아웃: Int
- var 평균: Int
+ var plateAppearances: Int
+ var hit: Int
+ var out: Int
+ var average: Int
 }
 
 class Score {

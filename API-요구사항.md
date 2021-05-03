@@ -4,9 +4,9 @@
 
 조회(GET), 추가(POST), 수정(PUT), 삭제(DELETE)
 
-## GET /games
+## `GET /games`
 
-게임 목록 조회
+참가할 수 있는 게임 목록 조회
 
 ```txt
 [

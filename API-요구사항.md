@@ -4,7 +4,7 @@
 
 조회(GET), 추가(POST), 수정(PUT), 삭제(DELETE)
 
-## `GET /games`
+## `GET /match`
 
 참가할 수 있는 게임 목록 조회
 
@@ -12,18 +12,86 @@
 
 ```txt
 [
-    { homeTeam: "Captin", awayTeam: "Marvel" }
+    {
+ var home: String
+ var away: String
+ var Id: String // 이 때 Id는 유일해야 한다.
+},{
+ var home: String
+ var away: String
+ var Id: String // 이 때 Id는 유일해야 한다.
+}
 ]
 ```
 
-awayTeam 은 원정팀, homeTeam 은 홈팀을 의미함
+``` swift
+class Match {
+ var home: String
+ var away: String
+ var Id: String // 이 때 Id는 유일해야 한다.
+}
+```
 
-## `POST /games`
+away은 원정팀, home은 홈팀을 의미함
 
-참가할 수 있는 게임을 목록에 추가
+## `POST /match`
+
+게임 입장 요청
 
 ### Body
 
 ```txt
-{ homeTeam: "Captin", awayTeam: "Marvel" }
+{ Id: "GJ873D", // 예시
+  awayTeam: "Captain" 
+}
+```
+response 200, 400
+200 -> 게임 상세 내용 요청
+400 -> 다른 게임 선택.
+
+
+
+# 요청 사항 정리 부탁드립니다.
+
+게임 시작 : home 선택 시 수비부터.
+``` swift
+class MatchInfo {
+ var scores: Score
+ var strike: Int
+ var ball: Int
+ var outCount: Int
+ var bases: [Bool] // 1 2 3 루 주자 유무
+ var inningInfo: String // "2회초 수비"
+ var pitcher: Player
+ var batter: Player
+ var pitcherInfo: [String] // ["ball","ball","strike"]
+}
+```
+
+Score Detail  GET API
+``` swift
+class GameInfo {
+ var scores: Score
+ var innings: Innings
+ var awayPlayers: [Player]
+ var homePlayers: [Player]
+}
+
+class Player {
+ var name: String
+ var 타석: Int
+ var 안타: Int
+ var 아웃: Int
+ var 평균: Int
+}
+
+class Score {
+ var awayScore: Int
+ var homeScore: Int
+}
+
+class Innings {
+ var home: [Int]
+ var away: [Int]
+}
 ```

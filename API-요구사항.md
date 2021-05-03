@@ -15,3 +15,13 @@
     { homeTeam: "Captin", awayTeam: "Marvel" }
 ]
 ```
+
+## `POST /games`
+
+참가할 수 있는 게임을 목록에 추가
+
+### Body
+
+```txt
+{ homeTeam: "Captin", awayTeam: "Marvel" }
+```

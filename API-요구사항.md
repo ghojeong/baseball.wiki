@@ -8,6 +8,8 @@
 
 참가할 수 있는 게임 목록 조회
 
+### Response
+
 ```txt
 [
     { homeTeam: "Captin", awayTeam: "Marvel" }

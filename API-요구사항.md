@@ -54,9 +54,27 @@ class Match {
  "outCount": 1
  "bases": [true, true, false] // 1 2 3 루 주자 유무
  "inningInfo": "3회 말 수비"
- "pitcher": Pitcher
- "batter": Batter
+ "pitcher": {
+            "name" : "",
+            }
+ "batter": {}
  "pitcherInfo": [true,false,false,true,false]
+}
+
+class Batter {
+ var name: String
+ var plateAppearances: Int // 타석
+ var hit: Int // 안타
+ var out: Int // 아웃
+ var average: Int // 평균
+}
+
+class Pitcher {
+ var name: String
+ var numberOfPitching :Int
+ var hit : Int //피안타
+ var baseOnBalls : Int // 볼넷
+ var innings : Int //공을 던진 이닝 수
 }
 ```
 

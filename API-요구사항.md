@@ -87,7 +87,7 @@ class MatchInfo {
 }
 ```
 
-## `GET /gameInfo/{Id}`
+## `GET /gameInfo/{id}`
 
 ### Response
 
@@ -102,36 +102,36 @@ class MatchInfo {
           "home": [1,1]
         },
        "awayPlayers" : {
-        "pitchers" : {
+        "pitchers" : [{
             "name" : "김광현",
             "numberOfPitching" : "6",
             "hit" : "1",
             "baseOnBalls" : "0",
             "innings" : "2",
-            } ... ,
-        "batters" : {
+            }, ... ],
+        "batters" : [{
             "name" : "류현진",
             "plateAppearances" : "2",
             "hit" : "1",
             "out" : "1",
             "average" : "0.500",
-            } ...
+            }, ...]
         },
        "homePlayers" : {
-        "pitchers" : {
+        "pitchers" : [{
             "name" : "김광현",
             "numberOfPitching" : "6",
             "hit" : "1",
             "baseOnBalls" : "0",
             "innings" : "2",
-            } ... ,        
-        "batters" : {
+            }, ... ],        
+        "batters" : [{
             "name" : "류현진",
             "plateAppearances" : "2",
             "hit" : "1",
             "out" : "1",
             "average" : "0.500",
-            }...
+            }, ...]
         }
     }
 ```

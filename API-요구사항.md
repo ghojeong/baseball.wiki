@@ -49,32 +49,26 @@ class Match {
           "awayScore" : "3"
           "homeScore" : "2"
         },
- "strike" : 2
- "ball": 3
- "outCount": 1
- "bases": [true, true, false] // 1 2 3 루 주자 유무
- "inningInfo": "3회 말 수비"
+ "strike" : 2,
+ "ball": 3,
+ "outCount": 1,
+ "bases": [true, true, false], // 1 2 3 루 주자 유무
+ "inningInfo": "3회 말 수비",
  "pitcher": {
-            "name" : "",
-            }
- "batter": {}
+            "name" : "김광현",
+            "numberOfPitching" : "6",
+            "hit" : "1",
+            "baseOnBalls" : "0",
+            "innings" : "2",
+            },
+ "batter": {
+            "name" : "류현진",
+            "plateAppearances" : "2",
+            "hit" : "1",
+            "out" : "1",
+            "average" : "0.500",
+            },
  "pitcherInfo": [true,false,false,true,false]
-}
-
-class Batter {
- var name: String
- var plateAppearances: Int // 타석
- var hit: Int // 안타
- var out: Int // 아웃
- var average: Int // 평균
-}
-
-class Pitcher {
- var name: String
- var numberOfPitching :Int
- var hit : Int //피안타
- var baseOnBalls : Int // 볼넷
- var innings : Int //공을 던진 이닝 수
 }
 ```
 
@@ -108,12 +102,36 @@ class MatchInfo {
           "home": [1,1]
         },
        "awayPlayers" : {
-        "pitchers" : [Pitcher]
-        "batters" : [Batter]
+        "pitchers" : {
+            "name" : "김광현",
+            "numberOfPitching" : "6",
+            "hit" : "1",
+            "baseOnBalls" : "0",
+            "innings" : "2",
+            } ... ,
+        "batters" : {
+            "name" : "류현진",
+            "plateAppearances" : "2",
+            "hit" : "1",
+            "out" : "1",
+            "average" : "0.500",
+            } ...
         },
        "homePlayers" : {
-        "pitchers" : [Pitcher]
-        "batters" : [Batter]
+        "pitchers" : {
+            "name" : "김광현",
+            "numberOfPitching" : "6",
+            "hit" : "1",
+            "baseOnBalls" : "0",
+            "innings" : "2",
+            } ... ,        
+        "batters" : {
+            "name" : "류현진",
+            "plateAppearances" : "2",
+            "hit" : "1",
+            "out" : "1",
+            "average" : "0.500",
+            }...
         }
     }
 ```

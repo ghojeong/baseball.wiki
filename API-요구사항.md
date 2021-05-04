@@ -155,7 +155,7 @@ class Batter {
  var plateAppearances: Int // 타석
  var hit: Int // 안타
  var out: Int // 아웃
- var average: Int // 평균
+ var average: float // 평균
 }
 
 class Pitcher {

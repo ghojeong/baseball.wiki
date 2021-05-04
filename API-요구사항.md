@@ -42,7 +42,7 @@ away은 원정팀, home은 홈팀을 의미함
 
 ```txt
 { Id: "GJ873D", // 예시 Match의 Id
-  selectedTeam: "Captain" 
+  selectedTeam: "Captain"  //모든 팀의 이름은 유니크하다.
 }
 ```
 response 200, 400

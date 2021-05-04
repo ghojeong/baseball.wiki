@@ -4,6 +4,8 @@
 
 조회(GET), 추가(POST), 수정(PUT), 삭제(DELETE)
 
+# GET
+
 ## `GET /match`
 
 참가할 수 있는 게임 목록 조회
@@ -13,26 +15,133 @@
 ```txt
 [
     {
- var home: String
- var away: String
- var Id: String // 이 때 Id는 유일해야 한다.
-},{
- var home: String
- var away: String
- var Id: String // 이 때 Id는 유일해야 한다.
-}
+       "home" : "Captain",
+       "away" : "Marble",
+       "id" : "U924AX"
+    },
+    {
+       "home" : "Honux",
+       "away" : "Crong",
+       "id" : "H132UY"
+    },
+    {
+       "home" : "Android",
+       "away" : "Apple",
+       "id" : "M887UW"
+    }
 ]
 ```
 
 ``` swift
 class Match {
- var home: String
- var away: String
- var Id: String // 이 때 Id는 유일해야 한다.
+ var home: String //홈 팀
+ var away: String //원정 팀
+ var id: String // 이 때 Id는 유일해야 한다.
 }
 ```
 
-away은 원정팀, home은 홈팀을 의미함
+## `GET /progress/{id}`
+### response body
+
+```txt
+{
+ "scores" : {
+          "awayScore" : "3"
+          "homeScore" : "2"
+        },
+ "strike" : 2
+ "ball": 3
+ "outCount": 1
+ "bases": [true, true, false] // 1 2 3 루 주자 유무
+ "inningInfo": "3회 말 수비"
+ "pitcher": Pitcher
+ "batter": Batter
+ "pitcherInfo": [true,false,false,true,false]
+}
+```
+
+### 데이터 형식
+``` swift
+class MatchInfo {
+ var scores: Score
+ var strike: Int
+ var ball: Int
+ var outCount: Int
+ var bases: [Bool] // 1 2 3 루 주자 유무
+ var inningInfo: String // "2회초 수비"
+ var pitcher: Pitcher
+ var batter: Batter
+ var pitcherInfo: [Bool] // [false, false, true] = ["ball","ball","strike"] 
+}
+```
+
+## `GET /gameInfo/{Id}`
+
+### Response
+
+```txt
+    {
+       "scores" : {
+          "awayScore" : "3"
+          "homeScore" : "2"
+        },
+       "innings" : {
+          "away": [1,1,1]
+          "home": [1,1]
+        },
+       "awayPlayers" : {
+        "pitchers" : [Pitcher]
+        "batters" : [Batter]
+        },
+       "homePlayers" : {
+        "pitchers" : [Pitcher]
+        "batters" : [Batter]
+        }
+    }
+```
+
+### 데이터 형식
+``` swift
+class GameInfo {
+ var scores: Score
+ var innings: Innings
+ var awayPlayers: Players
+ var homePlayers: Players
+}
+
+class Players {
+ var pitchers : [Pitcher]
+ var batters : [Batters]
+}
+
+class Batter {
+ var name: String
+ var plateAppearances: Int // 타석
+ var hit: Int // 안타
+ var out: Int // 아웃
+ var average: Int // 평균
+}
+
+class Pitcher {
+ var name: String
+ var numberOfPitching :Int
+ var hit : Int //피안타
+ var baseOnBalls : Int // 볼넷
+ var innings : Int //공을 던진 이닝 수
+}
+
+class Score {
+ var awayScore: Int
+ var homeScore: Int
+}
+
+class Innings {
+ var home: [Int]
+ var away: [Int]
+}
+```
+
+# POST
 
 ## `POST /match`
 
@@ -52,7 +161,7 @@ away은 원정팀, home은 홈팀을 의미함
 # 요청 사항 정리 부탁드립니다.
 게임 시작 : home 선택 시 수비부터.
 
-## POST/progress/Id
+## `POST /progress/{id}`
 
 ### response body
 ``` swift
@@ -66,33 +175,5 @@ class MatchInfo {
  var pitcher: Player
  var batter: Player
  var pitcherInfo: [String] // ["ball","ball","strike"]
-}
-```
-
-## GET/gameInfo/Id
-``` swift
-class GameInfo {
- var scores: Score
- var innings: Innings
- var awayPlayers: [Player]
- var homePlayers: [Player]
-}
-
-class Player {
- var name: String
- var plateAppearances: Int
- var hit: Int
- var out: Int
- var average: Int
-}
-
-class Score {
- var awayScore: Int
- var homeScore: Int
-}
-
-class Innings {
- var home: [Int]
- var away: [Int]
 }
 ```

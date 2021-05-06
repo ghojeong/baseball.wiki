@@ -203,9 +203,11 @@ class Innings {
 
 ### request body
 
+```
 class ProgressResult {
     result: "strike" | "ball" | "hit" | "random";
 }
+```
 
 ### response body
 ``` swift

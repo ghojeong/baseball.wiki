@@ -199,6 +199,14 @@ class Innings {
 
 ## `POST /progress/{id}`
 
+서버에서 Strike, Ball, 안타 3가지 중에 하나가 랜덤으로 발생할 수 있도록 해야한다.
+
+### request body
+
+class ProgressResult {
+    result: "strike" | "ball" | "hit" | "random";
+}
+
 ### response body
 ``` swift
 class MatchInfo {

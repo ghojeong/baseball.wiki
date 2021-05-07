@@ -56,7 +56,11 @@ class Match {
  "ball": 3,
  "outCount": 1,
  "bases": [true, true, false], // 1 2 3 루 주자 유무
- "inningInfo": "3회 말 수비",
+ "inningInfo": {
+                "inningCount" : 3
+                "isUserTop" : true
+                "isUserOffense" : false
+               },
  "pitcher": {
             "name" : "김광현",
             "numberOfPitching" : "6",

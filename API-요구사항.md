@@ -83,10 +83,16 @@ class MatchInfo {
  var ball: Int
  var outCount: Int
  var bases: [Bool] // 1 2 3 루 주자 유무
- var inningInfo: String // "2회초 수비"
+ var inningInfo: InningInfo
  var pitcher: Pitcher
  var batter: Batter
  var pitcherInfo: [Bool] // [false, false, true] = ["ball","ball","strike"] 
+}
+
+struct InningInfo {
+ let inningCount : int
+ let isUserTop : Bool
+ let isUserOffense: Bool
 }
 ```
 

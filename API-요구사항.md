@@ -4,6 +4,9 @@
 
 조회(GET), 추가(POST), 수정(PUT), 삭제(DELETE)
 
+# API 설명 링크
+http://baseball.pyro-squad.com/
+
 # GET
 
 ## `GET /match`

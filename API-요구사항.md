@@ -68,7 +68,7 @@ class Match {
             "numberOfPitching" : "6",
             "hit" : "1",
             "baseOnBalls" : "0",
-            "innings" : "2",
+            "innings" : "2.3",
             },
  "batter": {
             "name" : "류현진",
@@ -124,7 +124,7 @@ struct InningInfo {
             "numberOfPitching" : "6",
             "hit" : "1",
             "baseOnBalls" : "0",
-            "innings" : "2",
+            "innings" : "2.6",
             }, ... ],
         "batters" : [{
             "name" : "류현진",
@@ -140,7 +140,7 @@ struct InningInfo {
             "numberOfPitching" : "6",
             "hit" : "1",
             "baseOnBalls" : "0",
-            "innings" : "2",
+            "innings" : "3.0",
             }, ... ],        
         "batters" : [{
             "name" : "류현진",
@@ -180,7 +180,7 @@ class Pitcher {
  var numberOfPitching :Int
  var hit : Int //피안타
  var baseOnBalls : Int // 볼넷
- var innings : Int //공을 던진 이닝 수
+ var innings : Float //공을 던진 이닝 수
 }
 
 class ScoreInfo  {

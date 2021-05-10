@@ -49,8 +49,10 @@ class Match {
 ```txt
 {
  "scores" : {
-          "awayScore" : "3"
-          "homeScore" : "2"
+          "awayName": "Pyro"
+          "awayScore": 3
+          "homeName": "Robin"
+          "homeScore": 7
         },
  "strike" : 2,
  "ball": 3,
@@ -82,7 +84,7 @@ class Match {
 ### 데이터 형식
 ``` swift
 class MatchInfo {
- var scores: Score
+ var scores: ScoreInfo
  var strike: Int
  var ball: Int
  var outCount: Int
@@ -107,8 +109,10 @@ struct InningInfo {
 ```txt
     {
        "scores" : {
-          "awayScore" : "3"
-          "homeScore" : "2"
+          "awayName": "Pyro"
+          "awayScore": 3
+          "homeName": "Robin"
+          "homeScore": 7
         },
        "innings" : {
           "away": [1,1,1]
@@ -152,7 +156,7 @@ struct InningInfo {
 ### 데이터 형식
 ``` swift
 class GameInfo {
- var scores: Score
+ var scores: ScoreInfo
  var innings: Innings
  var awayPlayers: Players
  var homePlayers: Players
@@ -179,8 +183,10 @@ class Pitcher {
  var innings : Int //공을 던진 이닝 수
 }
 
-class Score {
+class ScoreInfo  {
+ var awayName: String
  var awayScore: Int
+ var homeName: String
  var homeScore: Int
 }
 
@@ -225,7 +231,7 @@ class ProgressResult {
 ### response body
 ``` swift
 class MatchInfo {
- var scores: Score
+ var scores: ScoreInfo
  var strike: Int
  var ball: Int
  var outCount: Int
